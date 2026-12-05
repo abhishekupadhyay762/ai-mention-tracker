@@ -1,0 +1,12 @@
+AI Mention Tracker - how to update GitHub (2 files)
+
+1. Unzip this file.
+2. On github.com open your ai-mention-tracker repository.
+3. Click "Add file" -> "Upload files" and drag in streamlit_app.py. Click "Commit changes".
+4. Open the "templates" folder on GitHub, click "Add file" -> "Upload files",
+   drag in setup.html from the templates folder of this zip. Click "Commit changes".
+5. Wait 2-3 minutes and open ai-mention-tracker.streamlit.app
+   (if it still shows the old form: Manage app -> three dots -> Reboot app).
+
+IMPORTANT: change your DataForSEO API password today (DataForSEO dashboard -> API Access).
+The old password stays visible in the GitHub history even after this update.

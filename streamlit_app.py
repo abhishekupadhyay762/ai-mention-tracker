@@ -218,18 +218,18 @@ else:
     # Quick Preset Buttons
     pcol1, pcol2 = st.columns(2)
     with pcol1:
-        if st.button("📚 Load Ebook Services Preset", use_container_width=True):
-            st.session_state["f_domain"] = "damcogroup.com"
-            st.session_state["f_name"] = "Damco Solutions"
-            st.session_state["f_comps"] = "suntecindia.com"
-            st.session_state["f_keywords"] = "top ebook conversion companies for enterprise\ntop data cleansing companies"
+        if st.button("🏢 Load B2B Services Preset", use_container_width=True):
+            st.session_state["f_domain"] = "yourcompany.com"
+            st.session_state["f_name"] = "Your Company"
+            st.session_state["f_comps"] = "competitor-one.com\ncompetitor-two.com"
+            st.session_state["f_keywords"] = "best outsourcing companies for enterprise\ntop it services companies"
             st.rerun()
     with pcol2:
         if st.button("🚀 Load Marketing Agency Preset", use_container_width=True):
-            st.session_state["f_domain"] = "webfx.com"
-            st.session_state["f_name"] = "WebFX"
-            st.session_state["f_comps"] = "ignitevisibility.com\nsmartites.com\ndisruptiveadvertising.com"
-            st.session_state["f_keywords"] = "best digital marketing agency for enterprise\ntop seo companies"
+            st.session_state["f_domain"] = "youragency.com"
+            st.session_state["f_name"] = "Your Agency"
+            st.session_state["f_comps"] = "competitor-one.com\ncompetitor-two.com\ncompetitor-three.com"
+            st.session_state["f_keywords"] = "best digital marketing agency for small business\ntop seo companies"
             st.rerun()
 
     # Main Setup Form
@@ -238,20 +238,20 @@ else:
         st.markdown('<div class="section-title"><span class="step-num">1</span> Multi-Model Data API</div>', unsafe_allow_html=True)
         col_api1, col_api2 = st.columns(2)
         with col_api1:
-            api_login = st.text_input("DataForSEO API Login (Email)", value=st.session_state.get("f_login", "seo@rockettech.in"), placeholder="your-login@email.com")
+            api_login = st.text_input("DataForSEO API Login (Email)", value="", placeholder="your-login@email.com")
         with col_api2:
-            api_password = st.text_input("DataForSEO API Password", value=st.session_state.get("f_pass", "26251dfcab0fa608"), type="password", placeholder="••••••••")
+            api_password = st.text_input("DataForSEO API Password", value="", type="password", placeholder="••••••••")
 
-        use_demo = st.checkbox("⚡ Use Instant Demo Mode (Simulates tracking without requiring API credit)", value=False)
-        st.caption("Uncheck Demo Mode to run live queries with your DataForSEO credentials.")
+        use_demo = st.checkbox("⚡ Use Instant Demo Mode (Simulates tracking without requiring API credit)", value=True)
+        st.caption("Demo Mode shows sample results. To run live queries, enter your own DataForSEO login and password and untick Demo Mode.")
 
         # Section 2: Target Brand Profile
         st.markdown('<div class="section-title" style="margin-top: 15px;"><span class="step-num">2</span> Target Brand Profile</div>', unsafe_allow_html=True)
         col_b1, col_b2 = st.columns(2)
         with col_b1:
-            brand_domain = st.text_input("Brand Domain *", value=st.session_state.get("f_domain", "damcogroup.com"), placeholder="damcogroup.com")
+            brand_domain = st.text_input("Brand Domain *", value=st.session_state.get("f_domain", ""), placeholder="yourbrand.com")
         with col_b2:
-            brand_name = st.text_input("Brand Name *", value=st.session_state.get("f_name", "Damco Solutions"), placeholder="Damco Solutions")
+            brand_name = st.text_input("Brand Name *", value=st.session_state.get("f_name", ""), placeholder="Your Brand")
 
         col_loc1, col_loc2 = st.columns(2)
         with col_loc1:
@@ -261,12 +261,11 @@ else:
 
         # Section 3: Competitors
         st.markdown('<div class="section-title" style="margin-top: 15px;"><span class="step-num">3</span> Competitor Domains</div>', unsafe_allow_html=True)
-        competitors_raw = st.text_area("Competitors (one domain per line)", value=st.session_state.get("f_comps", "suntecindia.com"), height=85, placeholder="suntecindia.com")
+        competitors_raw = st.text_area("Competitors (one domain per line)", value=st.session_state.get("f_comps", ""), height=85, placeholder="competitor-one.com\ncompetitor-two.com")
 
-        # Section 4: Keywords (Defaults set as requested)
+        # Section 4: Keywords
         st.markdown('<div class="section-title" style="margin-top: 15px;"><span class="step-num">4</span> Keywords to Track</div>', unsafe_allow_html=True)
-        default_keywords = "top ebook conversion companies for enterprise\ntop data cleansing companies"
-        keywords_raw = st.text_area("Search Queries (one per line) *", value=st.session_state.get("f_keywords", default_keywords), height=85, placeholder="top ebook conversion companies for enterprise\ntop data cleansing companies")
+        keywords_raw = st.text_area("Search Queries (one per line) *", value=st.session_state.get("f_keywords", ""), height=85, placeholder="best crm software for small business\ntop seo companies")
 
         # Submit Button
         submitted = st.form_submit_button("🚀 Run AI Mention Tracker", use_container_width=True)
